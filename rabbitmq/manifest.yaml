@@ -1,8 +1,8 @@
 apiVersion: v1
 kind: Secret
 metadata:
- name: rabbitmq
- namespace: roboshop
+  name: rabbitmq
+  namespace: roboshop
 type: Opaque
 data:
   RABBITMQ_DEFAULT_USER: cm9ib3Nob3AK
@@ -24,19 +24,19 @@ spec:
       project: roboshop
       component: rabbitmq
       tier: db
-    template:
-      metadata:
-        labels:
-          project: roboshop
-          component: rabbitmq
-          tier: db
-      spec:
-        containers:
-        - name: rabbitmq
-          image: rabbitmq:3.13
-          envFrom:
-          - secretRef:
-              name: rabbitmq
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: rabbitmq
+        tier: db
+    spec:
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:3.13
+        envFrom:
+        - secretRef:
+            name: rabbitmq
 ---
 api_Version:v1
 kind: Service
